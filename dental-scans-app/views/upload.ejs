@@ -1,0 +1,32 @@
+<%- include('layout', { user, body: `
+  <div class="card">
+    <h2>Upload Patient Scan</h2>
+    ${error ? `<div class="error">${error}</div>` : ''}
+    ${success ? `<div class="success">${success}</div>` : ''}
+
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+      <label>Patient Name</label>
+      <input type="text" name="patientName" required />
+
+      <label>Patient ID</label>
+      <input type="text" name="patientId" required />
+
+      <label>Scan Type</label>
+      <select name="scanType" required>
+        <option value="RGB">RGB</option>
+      </select>
+
+      <label>Region</label>
+      <select name="region" required>
+        <option value="Frontal">Frontal</option>
+        <option value="Upper Arch">Upper Arch</option>
+        <option value="Lower Arch">Lower Arch</option>
+      </select>
+
+      <label>Upload Scan Image (JPG/PNG)</label>
+      <input type="file" name="scanImage" accept=".jpg,.jpeg,.png" required />
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+` }) %>

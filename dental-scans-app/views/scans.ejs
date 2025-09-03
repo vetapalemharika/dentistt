@@ -1,0 +1,42 @@
+<%- include('layout', { user, body: `
+  <div class="card">
+    <h2>All Scans</h2>
+    ${scans.length === 0 ? `<p>No scans yet.</p>` : `
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Patient ID</th>
+            <th>Scan Type</th>
+            <th>Region</th>
+            <th>Upload Date</th>
+            <th>Image</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${scans.map(s => `
+            <tr>
+              <td>${s.id}</td>
+              <td>${s.patient_name}</td>
+              <td>${s.patient_id}</td>
+              <td>${s.scan_type}</td>
+              <td>${s.region}</td>
+              <td>${new Date(s.uploaded_at).toLocaleString()}</td>
+              <td>
+                <a href="${s.image_url}" target="_blank" rel="noopener">
+                  <img src="${s.image_url}" alt="thumb" class="thumb"/>
+                </a>
+              </td>
+              <td>
+                <a class="btn" href="/scans/${s.id}/pdf">Download PDF</a>
+                <a class="btn" href="${s.image_url}" target="_blank" rel="noopener">View Full Image</a>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `}
+  </div>
+` }) %>

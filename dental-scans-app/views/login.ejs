@@ -1,0 +1,22 @@
+<%- include('layout', { user: null, body: `
+  <div class="card">
+    <h2>Login</h2>
+    ${error ? `<div class="error">${error}</div>` : ''}
+
+    <form method="POST" action="/login">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="hint">
+      <p><b>Demo users:</b></p>
+      <p>Technician → tech@example.com / Tech@123</p>
+      <p>Dentist → dentist@example.com / Dentist@123</p>
+    </div>
+  </div>
+` }) %>

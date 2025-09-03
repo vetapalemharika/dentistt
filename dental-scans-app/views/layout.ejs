@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Dental Scans</title>
+  <link rel="stylesheet" href="/public/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Dental Scans</h1>
+    <nav>
+      <% if (typeof user !== 'undefined' && user) { %>
+        <span class="user">Logged in: <%= user.email %> (<%= user.role %>)</span>
+        <a href="/">Home</a>
+        <% if (user.role === 'TECHNICIAN') { %><a href="/upload">Upload</a><% } %>
+        <% if (user.role === 'DENTIST') { %><a href="/scans">Scans</a><% } %>
+        <a href="/logout">Logout</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container">
+    <%- body %>
+  </main>
+</body>
+</html>
